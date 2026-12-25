@@ -2,7 +2,9 @@
 
 A small text-to-speech model for Nepali, with a woman's and a man's voice. It takes 62 MB and runs offline on an ordinary processor. Free to use, also in products you sell.
 
-By [EigenOrbit LLC](https://eigenorbit.ai/), an independent software company in Texas.
+By [EigenOrbit LLC](https://eigenorbit.ai/), an independent software company in Texas. Page with more to hear: [eigenorbit.ai/software/nepali-voice](https://eigenorbit.ai/software/nepali-voice/)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623350.svg)](https://doi.org/10.5281/zenodo.25623350)
 
 **Hear it:** [hello](samples/1-hello-woman.flac) · [a price](samples/2-price-man.flac) · [English words](samples/3-english-words-man.flac) · [this voice is open](samples/4-open-woman.flac)
 
@@ -31,13 +33,17 @@ It needs Python 3.10 or newer, numpy and onnxruntime. No graphics card, no accou
 
 ## How good is it
 
-A speech recogniser listened to the same sentences from every voice and wrote down what it heard. The table shows how many letters came out wrong, so lower is better.
+On 25 December 2026 we gave our two voices and ten other open Nepali voices the same 147 sentences, written by neither them nor us. Two speech recognisers wrote down what they heard. The table shows how many letters came out wrong, so lower is better.
 
-| | 90 everyday sentences | 70 of our own test sentences |
+| | OmniASR | Whisper large-v3 |
 |---|---|---|
-| **Our woman's voice** | **4.5%** | **5.4%** |
-| **Our man's voice** | **5.0%** | **7.0%** |
-| Two other open Nepali voices | 9.7% and 13.2% | 13.9% and 18.2% |
+| **Our woman's voice** | **4.7%** | **15.4%** |
+| **Our man's voice** | **6.5%** | **14.5%** |
+| Best of the ten others | 3.6% | 12.3% |
+| Middle of the ten others | 6.5% | 15.1% |
+| Weakest of the ten others | 16.5% | 29.2% |
+
+It is not the most accurate open Nepali voice. One of the ten did better with both recognisers; its model takes forty times the space. Two more did better with Whisper only. Four did clearly worse with both. Every name, range and sentence is in [the test report](evaluation/README.md).
 
 Nepali speakers from our own circle compared it with our larger voice, which isn't public. They heard no wrong word in either. They liked the larger one better in 6 of 10 sentences, this one in 2, and 2 were equal.
 
@@ -62,4 +68,4 @@ It is a computer voice. Say so where people hear it, and don't use it to pretend
 - **Vocoder:** our own, taught with the vocoder of [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI (MIT). None of their weights are inside.
 - **Licence:** code and word lists [Apache 2.0](LICENSE), model files and samples [CC BY 4.0](licenses/CC-BY-4.0.txt). Keep the lines in [NOTICE.txt](NOTICE.txt).
 
-To cite it, use [CITATION.cff](CITATION.cff): Kaphle, A., & EigenOrbit LLC (2026). *EigenOrbit Nepali Voice* (version 1.0.0).
+To cite it, use [CITATION.cff](CITATION.cff): Kaphle, A., & EigenOrbit LLC (2026). *EigenOrbit Nepali Voice* (version 1.0.1). https://doi.org/10.5281/zenodo.25623350

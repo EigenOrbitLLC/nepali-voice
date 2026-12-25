@@ -16,4 +16,8 @@ Vocoder: our own network. It learned by copying the HiFT vocoder of Chatterbox, 
   https://github.com/resemble-ai/chatterbox
   None of Resemble AI's weights or code are included here.
 
+Test sentences in evaluation/compare_sentences.tsv, without any recording:
+  47 from FLEURS (Google, CC BY 4.0, https://huggingface.co/datasets/google/fleurs), 100 from Common Voice 17 (Mozilla, CC0).
+  We made the spaces and the end marks the same everywhere. Neither endorses this work.
+
 The speech is made by a computer.

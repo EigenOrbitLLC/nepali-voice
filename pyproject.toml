@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eigenorbit-nepali-voice"
-version = "1.0.0"
+version = "1.0.1"
 description = "Nepali text to speech that runs offline on an ordinary processor: a woman's and a man's voice, 62 MB"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,7 +16,7 @@ classifiers = ["Natural Language :: Nepali", "Programming Language :: Python :: 
 dependencies = ["numpy>=1.24", "onnxruntime>=1.17"]
 
 [project.urls]
-Homepage = "https://eigenorbit.ai/"
+Homepage = "https://eigenorbit.ai/software/nepali-voice/"
 Repository = "https://github.com/EigenOrbitLLC/nepali-voice"
 
 [project.scripts]

@@ -2,5 +2,5 @@
 from .textnorm import normalize
 from .voice import RATE, VOICES, NepaliVoice
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["NepaliVoice", "normalize", "RATE", "VOICES", "__version__"]
