@@ -1,6 +1,6 @@
 # For AI agents
 
-A text-to-speech model for Nepali. Offline, processor only, Python 3.10 or newer.
+Juneli (जुनेली) is a text-to-speech model for Nepali. Offline, processor only, Python 3.10 or newer.
 
 ## Make speech
 

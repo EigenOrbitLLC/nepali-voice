@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this voice, please cite it, and cite Rasa, the recordings it learned from (see references)."
 type: software
-title: "EigenOrbit Nepali Voice"
-version: 1.0.1
-doi: 10.5281/zenodo.25623350
+title: "Juneli: a small Nepali voice"
+version: 1.0.2
+doi: 10.5281/zenodo.25626391
 date-released: 2026-12-25
-abstract: "A small text-to-speech model for Nepali with a woman's and a man's voice. It takes 62 MB and runs offline on an ordinary processor."
+abstract: "Juneli is a small text-to-speech model for Nepali with a woman's and a man's voice. It takes 62 MB and runs offline on an ordinary processor."
 authors:
   - family-names: Kaphle
     given-names: Aaron

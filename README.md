@@ -1,10 +1,10 @@
-# EigenOrbit Nepali Voice
+# Juneli, a small Nepali voice
 
-A small text-to-speech model for Nepali, with a woman's and a man's voice. It takes 62 MB and runs offline on an ordinary processor. Free to use, also in products you sell.
+**Juneli** (जुनेली, "moonlit") is a small text-to-speech model for Nepali, with a woman's and a man's voice. It takes 62 MB and runs offline on an ordinary processor. Free to use, also in products you sell.
 
 By [EigenOrbit LLC](https://eigenorbit.ai/), an independent software company in Texas. Page with more to hear: [eigenorbit.ai/software/nepali-voice](https://eigenorbit.ai/software/nepali-voice/)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623350.svg)](https://doi.org/10.5281/zenodo.25623350)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626391.svg)](https://doi.org/10.5281/zenodo.25626391)
 
 **Hear it:** [hello](samples/1-hello-woman.flac) · [a price](samples/2-price-man.flac) · [English words](samples/3-english-words-man.flac) · [this voice is open](samples/4-open-woman.flac)
 
@@ -68,4 +68,6 @@ It is a computer voice. Say so where people hear it, and don't use it to pretend
 - **Vocoder:** our own, taught with the vocoder of [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI (MIT). None of their weights are inside.
 - **Licence:** code and word lists [Apache 2.0](LICENSE), model files and samples [CC BY 4.0](licenses/CC-BY-4.0.txt). Keep the lines in [NOTICE.txt](NOTICE.txt).
 
-To cite it, use [CITATION.cff](CITATION.cff): Kaphle, A., & EigenOrbit LLC (2026). *EigenOrbit Nepali Voice* (version 1.0.1). https://doi.org/10.5281/zenodo.25623350
+To cite it, use [CITATION.cff](CITATION.cff): Kaphle, A., & EigenOrbit LLC (2026). *Juneli: a small Nepali voice* (version 1.0.2). https://doi.org/10.5281/zenodo.25626391
+
+Before version 1.0.2 it was called EigenOrbit Nepali Voice. The paper was written before it had a name and describes the same model. The repository, the package and the command keep their names.

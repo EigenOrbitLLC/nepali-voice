@@ -1,9 +1,9 @@
-EigenOrbit Nepali Voice
+Juneli, a small Nepali voice (called EigenOrbit Nepali Voice before version 1.0.2)
 Copyright 2026 EigenOrbit LLC, Texas. https://eigenorbit.ai/
 
 Code, text rules and English word list: Apache License 2.0 (LICENSE).
 Model files in src/eigenorbit_nepali_voice/model, and the sound samples: Creative Commons Attribution 4.0 (licenses/CC-BY-4.0.txt).
-Please credit "EigenOrbit Nepali Voice by EigenOrbit LLC", and keep the credit for Rasa below.
+Please credit "Juneli by EigenOrbit LLC", and keep the credit for Rasa below.
 
 Recordings: the voices were trained on Rasa, by AI4Bharat, IIT Madras, licensed CC BY 4.0.
   https://huggingface.co/datasets/ai4bharat/Rasa

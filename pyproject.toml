@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eigenorbit-nepali-voice"
-version = "1.0.1"
-description = "Nepali text to speech that runs offline on an ordinary processor: a woman's and a man's voice, 62 MB"
+version = "1.0.2"
+description = "Juneli, Nepali text to speech that runs offline on an ordinary processor: a woman's and a man's voice, 62 MB"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0 AND CC-BY-4.0"
