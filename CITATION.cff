@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this voice, please cite it, and cite Rasa, the recordings it learned from (see references)."
+type: software
+title: "EigenOrbit Nepali Voice"
+version: 1.0.0
+abstract: "A small text-to-speech model for Nepali with a woman's and a man's voice. It takes 62 MB and runs offline on an ordinary processor."
+authors:
+  - family-names: Kaphle
+    given-names: Aaron
+    affiliation: "EigenOrbit LLC"
+  - name: "EigenOrbit LLC"
+    website: "https://eigenorbit.ai/"
+    email: hello@eigenorbit.ai
+url: "https://github.com/EigenOrbitLLC/nepali-voice"
+repository-code: "https://github.com/EigenOrbitLLC/nepali-voice"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - Nepali
+  - text-to-speech
+  - speech synthesis
+  - flow matching
+  - ONNX
+references:
+  - type: conference-paper
+    title: "Rasa: Building Expressive Speech Synthesis Systems for Indian Languages in Low-resource Settings"
+    authors:
+      - family-names: Srinivasa Varadhan
+        given-names: Praveen
+      - family-names: Sankar
+        given-names: Ashwin
+      - family-names: Raju
+        given-names: Giri
+      - family-names: Khapra
+        given-names: "Mitesh M."
+    year: 2024
+    collection-title: "Proc. INTERSPEECH 2024"

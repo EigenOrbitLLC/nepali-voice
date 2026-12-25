@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eigenorbit-nepali-voice"
+version = "1.0.0"
+description = "Nepali text to speech that runs offline on an ordinary processor: a woman's and a man's voice, 62 MB"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE.txt", "licenses/CC-BY-4.0.txt"]
+authors = [{ name = "EigenOrbit LLC", email = "hello@eigenorbit.ai" }]
+keywords = ["nepali", "text-to-speech", "tts", "speech synthesis", "onnx", "offline"]
+classifiers = ["Natural Language :: Nepali", "Programming Language :: Python :: 3", "Topic :: Multimedia :: Sound/Audio :: Speech"]
+dependencies = ["numpy>=1.24", "onnxruntime>=1.17"]
+
+[project.urls]
+Homepage = "https://eigenorbit.ai/"
+Repository = "https://github.com/EigenOrbitLLC/nepali-voice"
+
+[project.scripts]
+nepali-voice = "eigenorbit_nepali_voice.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eigenorbit_nepali_voice = ["model/*", "lexicon/*.tsv"]

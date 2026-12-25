@@ -1,0 +1,19 @@
+EigenOrbit Nepali Voice
+Copyright 2026 EigenOrbit LLC, Texas. https://eigenorbit.ai/
+
+Code, text rules and English word list: Apache License 2.0 (LICENSE).
+Model files in src/eigenorbit_nepali_voice/model, and the sound samples: Creative Commons Attribution 4.0 (licenses/CC-BY-4.0.txt).
+Please credit "EigenOrbit Nepali Voice by EigenOrbit LLC", and keep the credit for Rasa below.
+
+Recordings: the voices were trained on Rasa, by AI4Bharat, IIT Madras, licensed CC BY 4.0.
+  https://huggingface.co/datasets/ai4bharat/Rasa
+  Praveen Srinivasa Varadhan, Ashwin Sankar, Giri Raju, Mitesh M. Khapra: "Rasa: Building Expressive Speech Synthesis
+  Systems for Indian Languages in Low-resource Settings", INTERSPEECH 2024.
+  Changes: we took the Nepali recordings, evened their loudness, cut silence, and trained a new model on them.
+  No recording is included here. AI4Bharat does not endorse this model.
+
+Vocoder: our own network. It learned by copying the HiFT vocoder of Chatterbox, Copyright (c) 2025 Resemble AI, MIT licence.
+  https://github.com/resemble-ai/chatterbox
+  None of Resemble AI's weights or code are included here.
+
+The speech is made by a computer.
