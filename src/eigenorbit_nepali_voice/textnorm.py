@@ -28,6 +28,8 @@ AD_FORMS = "जनवरी|फेब्रुअरी|फेब्रुवर
 MON = {m: i for i, ms in enumerate("jan january|feb february|mar march|apr april|may|jun june|jul july|aug august|sep sept september|oct october|nov november|dec december".split("|")) for m in ms.split()}
 MONRX = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
 
+def _month(w): return AD[MON[w[:3].lower()]]      # the first three letters decide: "Sepember" is September too
+
 MK = "\ue000"                      # end of something we rewrote: a spaced case ending after it is attached
 LET = r"\u0900-\u0963\u0970-\u097F"
 NL, NR = r"(?<![\d.,:/\-\u0900-\u0963\u0970-\u097FA-Za-z])", r"(?!\d|[.,:/]\d)"
@@ -147,8 +149,9 @@ def clock(h, m, ap="", end="", said_part=False, bare=False):
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u20E3\U000E0000-\U000E007F]")
 def clean(t: str) -> str:
     t = unicodedata.normalize("NFC", t).translate({0x0966 + i: str(i) for i in range(10)})
-    t = t.translate({0xA0: " ", 0x202F: " ", 0x2009: " ", 0x200B: "", 0xFEFF: "", 0xAD: "", 0x2060: "", 0x2212: "-", 0x2010: "-", 0x2011: "-", 0x2012: "-", 0x2044: "/", 0x0964: "।", 0x0965: "।"})
+    t = t.translate({0xA0: " ", 0x202F: " ", 0x2009: " ", 0x200B: "", 0xFEFF: "", 0x130: "I", 0x131: "i", 0x17F: "s", 0xAD: "", 0x2060: "", 0x2212: "-", 0x2010: "-", 0x2011: "-", 0x2012: "-", 0x2044: "/", 0x0964: "।", 0x0965: "।"})
     t = "".join(c for c in t if c in "\n\t" or unicodedata.category(c) not in ("Cc", "Co", "Cs", "Cn"))
+    t = re.sub(r"\d[\d,]{599,}", lambda m: digits(m[0]), t)                                    # longer than Python turns into a number
     t = re.sub(r"```.*?```", " ", t, flags=re.S); t = re.sub(r"!?\[([^\]\n]*)\]\([^)\n]*\)", r"\1", t)          # code blocks, links
     t = re.sub(r"^\s{0,3}#{1,6}\s+", "", t, flags=re.M); t = re.sub(r"(\*\*|__|~~|`)", "", t); t = re.sub(r"(?<![\w*])\*(\S[^*\n]*\S|\S)\*(?![\w*])", r"\1", t)
     t = re.sub(r"^\s*(?:[-*•▪◦‣·]|–)\s+", "", t, flags=re.M); t = re.sub(r"^\s*(\d{1,2})[.)]\s+", lambda m: card(int(m[1])) + ", ", t, flags=re.M)   # bullets, numbered lists
@@ -225,10 +228,10 @@ def _rules():
         lambda m: _date_sub("", m[3], *((m[2], m[1]) if int(m[2]) <= 12 else (m[1], m[2])), m[4], m[0]))
     add(r"(?<![\d/\-.])((?:19|20)\d\d)/(\d\d)(?![\d/])", lambda m: year(int(m[1])) + " " + NP[int(m[2])] + MK if (int(m[1]) + 1) % 100 == int(m[2]) else m[0])
     add(rf"(?<![A-Za-z]){MONRX}\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:,?\s+(\d{{4}}))?(?![\d:]|[.,]\d)(?:\s*तारिख)?{END}",
-        lambda m: ((year(int(m[3])) + " ") if m[3] else "") + f"{AD[MON[m[1].lower()]]} {NP[int(m[2])]} तारिख" + (m[4] or "") + MK if 1 <= int(m[2]) <= 31 else m[0])
+        lambda m: ((year(int(m[3])) + " ") if m[3] else "") + f"{_month(m[1])} {NP[int(m[2])]} तारिख" + (m[4] or "") + MK if 1 <= int(m[2]) <= 31 else m[0])
     add(rf"(?<![\d.,:/])(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?{MONRX}(?![A-Za-z])\.?(?:,?\s+(\d{{4}}))?(?![\d:]|[.,]\d)(?:\s*तारिख)?{END}",
-        lambda m: ((year(int(m[3])) + " ") if m[3] else "") + f"{AD[MON[m[2].lower()]]} {NP[int(m[1])]} तारिख" + (m[4] or "") + MK if 1 <= int(m[1]) <= 31 else m[0])
-    add(rf"(?<![A-Za-z]){MONRX}\.?\s+(\d{{4}})(?!\d)", lambda m: f"{year(int(m[2]))} {AD[MON[m[1].lower()]]}" + MK)
+        lambda m: ((year(int(m[3])) + " ") if m[3] else "") + f"{_month(m[2])} {NP[int(m[1])]} तारिख" + (m[4] or "") + MK if 1 <= int(m[1]) <= 31 else m[0])
+    add(rf"(?<![A-Za-z]){MONRX}\.?\s+(\d{{4}})(?!\d)", lambda m: f"{year(int(m[2]))} {_month(m[1])}" + MK)
     add(rf"(?<![{LET}])({BS_FORMS})\s+(\d{{1,2}})(?![\d:]|[.,/-]\d|\s*(?:गते|देखि \d|वटा|जना|दिन|घण्टा|बजे)){END}", lambda m: f"{m[1]} {NP[int(m[2])]} गते" + ("" if m[3] == "मा" else m[3] or "") + MK if 1 <= int(m[2]) <= 32 else m[0])
     add(rf"(?<![{LET}])({AD_FORMS})\s+(\d{{1,2}})(?![\d:]|[.,/-]\d|\s*(?:तारिख|गते|वटा|जना|दिन|घण्टा|बजे)){END}", lambda m: f"{m[1]} {NP[int(m[2])]} तारिख" + (m[3] or "") + MK if 1 <= int(m[2]) <= 31 else m[0])
     add(r"[+](\d{1,2}):(\d\d)(?!\d)", lambda m: f" प्लस {card(int(m[1]))} {card(int(m[2]))}" + MK)

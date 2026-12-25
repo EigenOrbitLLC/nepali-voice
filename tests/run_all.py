@@ -30,7 +30,8 @@ wrong = [r["id"] for r in rows if plain(normalize(r["text"])) not in [plain(x) f
 check("text rules", len(wrong) <= 2, f"{len(rows) - len(wrong)} of {len(rows)} as expected, others: {wrong}")
 left = [r["id"] for r in rows if any(c.isascii() and c.isalnum() for c in normalize(r["text"]))]
 check("no digit or Latin letter is ever left over", not left, left)
-check("odd input does not crash", all(isinstance(normalize(x), str) for x in ("", " ", "😀", "a" * 5000, "१" * 400, "\u200d\u094d")))
+check("odd input does not crash", all(isinstance(normalize(x), str) for x in ("", " ", "😀", "a" * 5000, "१" * 400, "\u200d\u094d", "rock''n", "\u0130Rs 5", "9" * 5000 + "th", "#" + "9" * 5000, "9," * 5000 + "9 km")))
+check("a misspelled month is still a month", normalize("5 Sepember") == normalize("5 September") and normalize("\u017fep 5") == normalize("Sep 5"))
 
 # 2. the voices
 voice = NepaliVoice()

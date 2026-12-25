@@ -1263,6 +1263,8 @@ def _lookup(t: str, caps: bool) -> str:
 
 def _plain(t: str, shout: bool = False) -> str:
     """One run of Latin letters (an apostrophe may be inside)."""
+    if not t:                                                               # rock''n
+        return ""
     low = t.lower()
     letters = low.replace("'", "")
     if len(t) == 1:
